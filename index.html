@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThailandCodes_EmbedBuilder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page">
+
+    <div class="panel form-panel">
+
+      <div class="panel-header">
+        <img src="https://a.top4top.io/p_3642arlta1.png" alt="TLN Logo" class="logo" />
+        <h2>Discord Embed Builder</h2>
+      </div>
+
+      <div class="field">
+        <label>عنوان الـ Embed</label>
+        <input type="text" id="inp-title" placeholder="عنوان رئيسي..." oninput="updatePreview()" />
+      </div>
+
+      <div class="field">
+        <label>رابط العنوان (اختياري)</label>
+        <input type="text" id="inp-url" placeholder="https://..." oninput="updatePreview()" />
+      </div>
+
+      <div class="field">
+        <label>الوصف</label>
+        <textarea id="inp-desc" rows="3" placeholder="وصف الـ embed..." oninput="updatePreview()"></textarea>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>لون الجانب</label>
+          <input type="color" id="inp-color" value="#AA00FF" oninput="syncColor()" />
+        </div>
+        <div class="field">
+          <label>HEX اللون</label>
+          <input type="text" id="inp-color-hex" placeholder="#AA00FF" maxlength="7" oninput="syncColorHex()" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>اسم Author</label>
+        <input type="text" id="inp-author-name" placeholder="اسم الـ author..." oninput="updatePreview()" />
+      </div>
+
+      <div class="field">
+        <label>صورة Author</label>
+        <input type="text" id="inp-author-icon" placeholder="رابط الصورة..." oninput="updatePreview()" />
+      </div>
+
+      <div class="field">
+        <label>Thumbnail (يمين)</label>
+        <input type="text" id="inp-thumbnail" placeholder="رابط الصورة..." oninput="updatePreview()" />
+      </div>
+
+      <div class="field">
+        <label>صورة كبيرة</label>
+        <input type="text" id="inp-image" placeholder="رابط الصورة..." oninput="updatePreview()" />
+      </div>
+
+      <div class="field">
+        <label>Footer نص</label>
+        <input type="text" id="inp-footer-text" placeholder="نص الـ footer..." oninput="updatePreview()" />
+      </div>
+
+      <div class="field">
+        <label>Timestamp</label>
+        <select id="inp-timestamp" onchange="updatePreview()">
+          <option value="none">بدون</option>
+          <option value="now">الوقت الحالي</option>
+        </select>
+      </div>
+
+      <div class="fields-section">
+        <div class="fields-header">
+          <label>Fields</label>
+          <button class="add-field-btn" onclick="addField()">+ إضافة Field</button>
+        </div>
+        <div id="fields-list"></div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn-copy" onclick="copyJSON()">نسخ JSON</button>
+        <button class="btn-reset" onclick="resetAll()">مسح الكل</button>
+      </div>
+
+    </div>
+
+    <div class="panel preview-panel">
+
+      <div class="preview-title">معاينة مباشرة</div>
+
+      <div class="discord-mock">
+        <div class="discord-message">
+          <img src="https://a.top4top.io/p_3642arlta1.png" class="bot-avatar" alt="bot" />
+          <div class="message-content">
+            <div class="bot-name">ThailandCodes Bot <span class="bot-tag">BOT</span></div>
+            <div id="embed-preview" class="embed-box">
+              <div class="embed-inner">
+                <div id="prev-author" class="embed-author" style="display:none">
+                  <img id="prev-author-icon" src="" alt="" style="display:none" />
+                  <span id="prev-author-name"></span>
+                </div>
+                <div id="prev-title" class="embed-title" style="display:none"></div>
+                <div id="prev-desc" class="embed-desc" style="display:none"></div>
+                <div id="prev-fields" class="embed-fields"></div>
+                <img id="prev-image" class="embed-image" src="" alt="" style="display:none" />
+                <div id="prev-footer" class="embed-footer" style="display:none">
+                  <img id="prev-footer-icon" src="" alt="" style="display:none" />
+                  <span id="prev-footer-text"></span>
+                  <span id="prev-timestamp" class="embed-timestamp"></span>
+                </div>
+              </div>
+              <img id="prev-thumbnail" class="embed-thumbnail" src="" alt="" style="display:none" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="json-box">
+        <div class="json-label">JSON جاهز للبوت</div>
+        <pre id="json-output">{}</pre>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="custom-alert">تم النسخ!</div>
+
+  <footer class="site-footer">
+    <p>Powered By <span>ThailandCodes - Ziad</span></p>
+    <a href="https://discord.gg/Ys4qUhSjZn" target="_blank" class="discord-link">
+      <img src="https://a.top4top.io/p_3642arlta1.png" alt="Discord" />
+      الدخول الي منصة الديسكورد
+    </a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
